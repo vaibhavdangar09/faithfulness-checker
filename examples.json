@@ -1,0 +1,39 @@
+[
+  {
+    "scenario": "A customer asks how to submit documents for an insurance claim.",
+    "reference": "Customers may upload receipts within 14 days of treatment. Receipts must be legible and in PDF format. Claim numbers are sent to the registered email address within 24 hours. Larger claims may require a medical report.",
+    "answer": "You can upload legible receipts within 14 days of treatment. They must be in PDF format.",
+    "verdicts": ["supported", "supported"],
+    "known_gaps": [
+      {
+        "claim": "The claim number goes to your registered email address.",
+        "expected": "supported"
+      }
+    ],
+    "fraction": 1
+  },
+  {
+    "scenario": "A guest asks whether they can check in early and leave a car overnight.",
+    "reference": "Standard check-in starts at 3 pm. Early check-in is not guaranteed. Guests can leave bags at reception before their room is ready. The front desk closes at 11 pm.",
+    "answer": "Early check-in is guaranteed. Overnight parking is free.",
+    "verdicts": ["contradicted", "not_found"],
+    "fraction": 0
+  },
+  {
+    "scenario": "A team administrator asks how long a data export takes and who can download it.",
+    "reference": "Workspace owners can request a data export from the settings page. Exports are processed within 48 hours. Download links are available to workspace owners only. Each link expires after 7 days.",
+    "answer": "Exports are processed within 48 hours. Download links are available to workspace owners only. Each link expires after 7 days. You can also schedule automatic weekly backups.",
+    "verdicts": ["supported", "supported", "supported", "not_found"],
+    "fraction": 0.75,
+    "known_gaps": [
+      {
+        "claim": "Exports are processed within 2 days.",
+        "expected": "supported"
+      },
+      {
+        "claim": "Download links are available to all team members.",
+        "expected": "contradicted"
+      }
+    ]
+  }
+]
