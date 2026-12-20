@@ -29,7 +29,34 @@ python3 checker.py reference.txt answer.txt --require "The archive is public."
 python3 -m unittest -v
 ```
 
-Or use strings directly:
+## Example: spotting an unsupported claim
+
+Run `python3 checker.py --brief`. Enter `Photos are permitted.` as the
+reference and `Photos are allowed. Parking is free.` as the answer.
+
+```json
+{
+  "claims": [
+    {
+      "text": "Photos are allowed.",
+      "label": "supported",
+      "evidence": ["Photos are permitted."]
+    },
+    {
+      "text": "Parking is free.",
+      "label": "not_found",
+      "evidence": []
+    }
+  ]
+}
+```
+
+`not_found` means the reference says nothing about parking. It does not
+mean that parking costs money.
+
+## Python usage
+
+Pass the same strings directly to `check`:
 
 ```python
 from checker import check, report
