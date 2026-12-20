@@ -3,7 +3,7 @@
 import re
 from dataclasses import dataclass
 
-from paraphrases import AUDIENCE, permission, requirements
+from .paraphrases import AUDIENCE, permission, requirements
 
 
 @dataclass(frozen=True)

@@ -7,11 +7,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from facts import action, evaluate, linked_conditions, related
-from paraphrases import paraphrase, requirements
-from policy import PolicyIndex
-from rules import compare, normalize
-from signals import Features, Index, features
+from core.facts import action, evaluate, linked_conditions, related
+from core.paraphrases import paraphrase, requirements
+from core.policy import PolicyIndex
+from core.rules import compare, normalize
+from core.signals import Features, Index, features
 
 
 @dataclass(frozen=True)

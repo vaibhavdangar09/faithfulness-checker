@@ -7,7 +7,7 @@ from checker import check
 
 class CheckerTests(unittest.TestCase):
     def test_examples_and_source_offsets(self):
-        examples = Path(__file__).with_name("examples.json")
+        examples = Path(__file__).resolve().parents[1] / "examples" / "examples.json"
         for case in json.loads(examples.read_text(encoding="utf-8")):
             reference, answer = case["reference"], case["answer"]
             with self.subTest(answer=answer):

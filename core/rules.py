@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 from decimal import Decimal
 
-from signals import OPPOSITES
+from .signals import OPPOSITES
 
 
 def calendar_date(match):

@@ -66,7 +66,13 @@ print(result["verified_fraction"])  # 0.5
 print(report(result, brief=True))   # same structure as the compact CLI
 ```
 
-`examples.json` contains three support scenarios: insurance receipts, hotel
+## Project structure
+
+- [checker.py](checker.py) exposes the Python API and CLI.
+- [core/](core/) contains the extraction, retrieval and verification modules.
+- [tests/](tests/) contains the regression suite. Run `python -m unittest` from the repository root.
+
+[examples/examples.json](examples/examples.json) contains three support scenarios: insurance receipts, hotel
 check-in and workspace exports. The main answers are regression examples,
 not an independent accuracy benchmark. `known_gaps` preserves additional
 claims the checker returned as `uncertain` on the first run, alongside their
@@ -74,22 +80,22 @@ intended labels. They are not counted as passing assertions.
 
 ## How the six stages work
 
-1. `rules.py` normalizes contractions, selected units, thousands separators and
+1. `core/rules.py` normalizes contractions, selected units, thousands separators and
    English month-day-year dates. A month is not treated as exactly 30 days.
-2. `checker.py` splits sentences and some clauses. `facts.py` extracts an actor,
+2. `checker.py` splits sentences and some clauses. `core/facts.py` extracts an actor,
    action, object, deadline, outcome and conditions for recognized constructions.
    Other claims remain one assertion each.
-3. `signals.py` ranks passages by BM25. IDF coverage and word and character
+3. `core/signals.py` ranks passages by BM25. IDF coverage and word and character
    n-grams break ties. A shared modifier alone (travel vs travel insurance)
    is weak evidence. All passages are still checked for direct proofs and conflicts.
-4. `rules.py` compares roles, negation, permissions, states and numeric intervals.
-   `facts.py` checks each component against the same action and its linked conditions.
-   `policy.py` indexes benefits, availability limits and fees across the document.
+4. `core/rules.py` compares roles, negation, permissions, states and numeric intervals.
+   `core/facts.py` checks each component against the same action and its linked conditions.
+   `core/policy.py` indexes benefits, availability limits and fees across the document.
 5. `checker.py` assigns a verdict, citing the original evidence. `facts` lists
    component verdicts when available. An empty list means the whole claim was judged.
 6. `checker.py` scores whole claims, individual facts and omissions separately.
 
-`paraphrases.py` handles a few additional constructions. For example,
+`core/paraphrases.py` handles a few additional constructions. For example,
 “Users may upload files. Files must be encrypted and in ZIP format.” supports
 “You can upload encrypted files. They must be in the ZIP format.” The first
 claim cites both sentences. The second binds “They” to the object of the
@@ -145,7 +151,7 @@ That implication remains uncertain if a necessary condition is missing.
 
 ## Evidence signals
 
-`signals.py` uses BM25 with passage-level inverse document frequency (IDF)
+`core/signals.py` uses BM25 with passage-level inverse document frequency (IDF)
 to select a review passage when no rule decides. It does not discard lower
 ranked passages before checking for contradictions. BM25 is not a probability.
 
